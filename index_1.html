@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Matthew Brown — AI Engineer. Multi-agent LLM systems, evaluation design, applied NLP, and quantitative research.">
+<meta property="og:title" content="Matthew Brown — AI Engineer">
+<meta property="og:description" content="Multi-agent LLM systems, evaluation design, applied NLP, and quantitative research.">
+<meta property="og:type" content="website">
+<title>Matthew Brown Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --bg:       #FBFBFA;
+    --ink:      #1B1C1E;
+    --ink-soft: #4E5257;
+    --ink-mute: #83888E;
+    --rule:     #E2E2E0;
+    --rule-soft:#EDEDEB;
+    --accent:   #3A5670;
+
+    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --measure: 34rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:       #14161A;
+      --ink:      #E4E6E9;
+      --ink-soft: #A8ADB4;
+      --ink-mute: #767C85;
+      --rule:     #2A2E35;
+      --rule-soft:#22262C;
+      --accent:   #8FB0CE;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:       #14161A;
+    --ink:      #E4E6E9;
+    --ink-soft: #A8ADB4;
+    --ink-mute: #767C85;
+    --rule:     #2A2E35;
+    --rule-soft:#22262C;
+    --accent:   #8FB0CE;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+
+  p { margin: 0 0 1.05em; max-width: var(--measure); }
+  p:last-child { margin-bottom: 0; }
+
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+  a:hover { color: var(--ink); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  code {
+    font-family: var(--sans);
+    font-size: 0.9em;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- label ---------- */
+
+  .label {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ---------- header ---------- */
+
+  header {
+    padding: 4rem 0 1.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin: 0 0 0.3rem;
+  }
+
+  .subtitle {
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin: 0 0 1.4rem;
+  }
+
+  .summary { margin-bottom: 1.4rem; }
+
+  .contact {
+    font-family: var(--sans);
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: none;
+  }
+  .contact span { white-space: nowrap; }
+  .contact .div { color: var(--rule); padding: 0 0.5rem; }
+
+  /* ---------- sections ---------- */
+
+  h2 {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 3.25rem 0 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  article { margin-bottom: 2.75rem; scroll-margin-top: 1rem; }
+  article:last-child { margin-bottom: 0; }
+
+  h3 {
+    font-size: 1.28rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    margin: 0 0 0.15rem;
+    max-width: var(--measure);
+  }
+
+  .attribution {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--ink-mute);
+    margin: 0 0 0.85rem;
+  }
+
+  /* ---------- tables ---------- */
+
+  .table-scroll { overflow-x: auto; margin: 0 0 0.5rem; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding: 0 1.25rem 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  td {
+    padding: 0.62rem 1.25rem 0.62rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink-soft);
+    vertical-align: baseline;
+  }
+  th:last-child, td:last-child { padding-right: 0; }
+  tbody tr:last-child td { border-bottom: none; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.subject { color: var(--ink); font-weight: 500; }
+
+  table.audit td.num, table.audit th.num { text-align: right; }
+  table.audit td.subject { width: 45%; }
+
+  .caption {
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    line-height: 1.6;
+    color: var(--ink-mute);
+    margin: 0.6rem 0 0;
+    max-width: var(--measure);
+  }
+
+  /* ---------- detail list ---------- */
+
+  dl.detail {
+    margin: 0 0 1.05em;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    max-width: var(--measure);
+  }
+  dl.detail > div {
+    display: flex;
+    gap: 1rem;
+    padding: 0.42rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  dl.detail > div:last-child { border-bottom: none; }
+  dl.detail dt {
+    flex: 0 0 8.5rem;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+  dl.detail dd { margin: 0; color: var(--ink-soft); }
+
+  /* ---------- finding ---------- */
+
+  .finding {
+    margin: 1.35rem 0;
+    padding-left: 1.1rem;
+    border-left: 2px solid var(--rule);
+    max-width: var(--measure);
+  }
+  .finding .label { display: block; margin-bottom: 0.35rem; }
+  .finding p { font-size: 0.96rem; line-height: 1.6; color: var(--ink-soft); margin-bottom: 0; }
+  .finding p strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- background ---------- */
+
+  .background > div {
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .background > div:first-child { padding-top: 0; }
+  .background > div:last-child { border-bottom: none; }
+  .background h4 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin: 0 0 0.1rem;
+  }
+  .background .when {
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    color: var(--ink-mute);
+    display: block;
+    margin-bottom: 0.45rem;
+  }
+  .background p { font-size: 0.94rem; line-height: 1.6; color: var(--ink-soft); }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    margin-top: 3.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  footer p {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: var(--ink-mute);
+    max-width: var(--measure);
+  }
+
+  .pending {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--ink-mute);
+    font-style: italic;
+  }
+
+  @media (max-width: 32rem) {
+    body { font-size: 17px; }
+    header { padding-top: 2.75rem; }
+    dl.detail > div { flex-direction: column; gap: 0.1rem; }
+    dl.detail dt { flex: none; }
+  }
+</style>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Matthew Brown</h1>
+    <p class="subtitle">AI Engineer · New York, NY</p>
+
+    <div class="summary">
+      <p>
+        I enjoy the early part of a project, when the problem is clear but the solution isn't. That
+        means working out where AI actually helps and where it doesn't, finding new use cases for
+        it, and shaping the architecture around how people already work instead of asking them to
+        change. What holds my attention is how data and autonomy fit together: what a system is
+        allowed to decide on its own, what it has to put in front of a person, and what it needs to
+        see in order to do either well. The domain matters less to me than that. The work below runs
+        across finance, security, robotics, real estate, and operations.
+      </p>
+    </div>
+
+    <p class="contact">
+      <span><a href="mailto:mdbrown@syr.edu">mdbrown@syr.edu</a></span>
+      <span class="div">·</span>
+      <span>MS Applied Human-Centered AI, Syracuse University, December 2026</span>
+    </p>
+  </header>
+
+  <h2>Selected work</h2>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th>Discipline</th>
+          <th>Context</th>
+          <th class="num">Year</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="subject"><a href="#brahman">Brahman Command Center</a></td>
+          <td>Multi-agent LLM system</td>
+          <td>Brahman Capital Corp</td>
+          <td class="num">2026</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#eval">Architecture vs. prompting</a></td>
+          <td>Evaluation design</td>
+          <td>IST 700</td>
+          <td class="num">2026</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#cre">Client intelligence workspace</a></td>
+          <td>Applied agent system</td>
+          <td>Commercial real estate</td>
+          <td class="num">2026</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#phishing">Phishing and BEC triage</a></td>
+          <td>Applied NLP</td>
+          <td>IST 664</td>
+          <td class="num">2026</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#lockup">IPO lockup strategy test</a></td>
+          <td>Quantitative research</td>
+          <td>Brahman Capital Corp</td>
+          <td class="num">2026</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#transparency">Portfolio AI transparency</a></td>
+          <td>Interface design</td>
+          <td>IST 675</td>
+          <td class="num">2026</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#hris">HRIS automation</a></td>
+          <td>Systems and workflow</td>
+          <td>OTG Management</td>
+          <td class="num">2023</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Systems</h2>
+
+  <article id="brahman">
+    <h3>Brahman Command Center</h3>
+    <p class="attribution">Multi-agent LLM platform · Brahman Capital Corp · sole engineer · 2026</p>
+
+    <p>
+      Eight specialized agents that monitor an institutional portfolio, screen for investment ideas,
+      draft morning intelligence, and produce trade decisions on a fixed daily schedule. The system
+      runs unattended on live market data with automatic recovery.
+    </p>
+
+    <dl class="detail">
+      <div><dt>Scale</dt><dd>~22,000 lines of Python across 79 modules</dd></div>
+      <div><dt>Architecture</dt><dd>8 agents, each an independent HTTP service</dd></div>
+      <div><dt>Cadence</dt><dd>15-minute intervals through daily scheduled runs</dd></div>
+      <div><dt>Inference cost</dt><dd>Approximately $2–5 per day at rest</dd></div>
+    </dl>
+
+    <p>
+      Each agent runs with a dedicated system prompt and a narrow task scope: SENTINEL for portfolio
+      risk, ANALYST for fundamentals, SCOUT for screening, BRIEFING for overnight synthesis,
+      EXECUTOR for trade decisions, plus FLOW and FILINGS for options activity and SEC events, all
+      orchestrated by JARVIS.
+    </p>
+
+    <p>
+      The central design decision is the agent collaboration protocol. Rather than hardcoded chains,
+      each agent publishes a capability registry declaring what it can answer and which data sources
+      back it, and any agent can issue a structured query against another. When SENTINEL detects a
+      volume spike, it asks FLOW whether options flow confirms institutional exit, ANALYST whether
+      the move is thesis-breaking, and FILINGS whether insiders have been selling — in parallel —
+      then synthesizes the responses into a single alert. Every collaboration is archived, so any
+      decision can be traced back through the reasoning that produced it.
+    </p>
+
+    <p>
+      Market data resolves through a four-tier chain: fresh cache under a fifteen-minute TTL, then
+      the live provider, then stale cache, then a secondary provider as last resort. Each response
+      carries a flag identifying which tier answered, so the system never presents stale data as
+      live. The model layer follows the same principle: rather than pinning a version string that
+      breaks on deprecation, the client probes a candidate list newest-first and caches the first
+      model that responds, distinguishing a genuine <code>not_found</code> from a rate limit so a
+      throttled but valid model is not discarded. A watchdog daemon polls every ten seconds and
+      restarts any failed agent.
+    </p>
+
+    <div class="finding">
+      <span class="label">Known limitations</span>
+      <p>
+        No automated regression suite on agent outputs; evaluation is currently manual. Cost and
+        latency are tracked at the account level rather than per agent. Inter-agent responses are
+        not schema-validated, so upstream prompt drift can degrade a downstream agent before
+        anything alerts. These are the next three items on the roadmap, in that order.
+      </p>
+    </div>
+  </article>
+
+  <article id="cre">
+    <h3>Client Intelligence Workspace</h3>
+    <p class="attribution">Applied agent system · commercial real estate client · 2026</p>
+
+    <p>
+      A lead-intelligence platform that scans the market for lease expirations, scores accounts by
+      urgency, drafts outreach, and tracks pipeline. Deployed and running on the client's
+      infrastructure.
+    </p>
+
+    <p>
+      The organizing signal is the lease clock. A property whose lease expires in fourteen months is
+      a conversation worth starting now, and the system surfaces it on that schedule rather than
+      waiting for a broker to go looking. Scanning, scoring, outreach drafting, and pipeline
+      tracking sit behind a single workspace in place of four disconnected tools.
+    </p>
+
+    <p class="pending">Interface detail and usage metrics in preparation.</p>
+  </article>
+
+  <h2>Evaluation and research</h2>
+
+  <article id="eval">
+    <h3>Architecture vs. Prompting: A Blind Comparison and Fact Audit</h3>
+    <p class="attribution">Evaluation design · IST 700, Understanding LLMs · 2026</p>
+
+    <p>
+      A controlled comparison of a multi-agent system against a single-prompt model on three
+      identical institutional research tasks, followed by a manual audit classifying every specific
+      claim in every response as verified against a live source, hedged, or fabricated.
+    </p>
+
+    <div class="table-scroll">
+      <table class="audit">
+        <thead>
+          <tr>
+            <th>System</th>
+            <th class="num">Verified</th>
+            <th class="num">Hedged</th>
+            <th class="num">Fabricated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="subject">Multi-agent system</td>
+            <td class="num">28</td>
+            <td class="num">4</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td class="subject">Single-prompt model</td>
+            <td class="num">0</td>
+            <td class="num">10</td>
+            <td class="num">16</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">
+      Claim-level classification across all three tasks. Fabrications included an invented
+      geopolitical event, five fabricated average-volume figures, and days-to-exit calculations
+      derived from them.
+    </p>
+
+    <p>
+      On the volume-anomaly task, the multi-agent system identified a position at 12.17 times average
+      volume computed from the live feed, flagged two secondary movers with supporting figures,
+      recommended reviewing recent 8-K filings, and hedged explicitly where a figure was estimated
+      rather than measured. The single-prompt model did not identify which position held the
+      anomaly, invented a geopolitical event to explain volume it cannot observe, produced an
+      authoritative average-volume table in which every figure was fabricated, and carried the
+      invented event into the following task as established context.
+    </p>
+
+    <div class="finding">
+      <span class="label">Principal finding</span>
+      <p>
+        A third model scoring both outputs blind selected the single-prompt system 2–1. It
+        characterized real, live market data as "unverifiable and apparently fabricated," described
+        the invented volume table as "quantitatively grounded," and rewarded hallucination chained
+        across tasks with a higher coherence score. The judge shared the exact limitation of the
+        system it was evaluating: no access to ground truth. <strong>Where a judge cannot verify a
+        claim, LLM-as-judge evaluation is not merely noisy but systematically biased toward fluent
+        invention, and the failure is silent.</strong> The manual audit reversed the verdict 3–0.
+      </p>
+    </div>
+
+    <p>
+      The applied conclusion: LLM-as-judge remains appropriate for style, format compliance, and
+      relative ranking on tasks a judge can check. Factual grounding in a consequential domain
+      requires a verifiable-claims harness instead — extract atomic claims, resolve each against a
+      source of truth, and score groundedness rather than persuasiveness.
+    </p>
+  </article>
+
+  <article id="phishing">
+    <h3>Pre-Action Phishing and BEC Triage</h3>
+    <p class="attribution">Applied NLP · IST 664, Natural Language Processing · sole author · 2026</p>
+
+    <p>
+      A text classifier for the operational decision in business email compromise — not whether a
+      message is spam, but whether a human should review it before an employee acts on it — built
+      around the asymmetric cost of the two error types. I chose the problem because I have been on
+      the receiving end of one of these attacks, and the failure is never that the message looks
+      like junk. It is that it looks entirely ordinary.
+    </p>
+
+    <dl class="detail">
+      <div><dt>Corpus</dt><dd>3,000 messages, class-balanced</dd></div>
+      <div><dt>Validation</dt><dd>Five-fold cross-validation</dd></div>
+      <div><dt>Best result</dt><dd>F1 0.974, logistic regression</dd></div>
+      <div><dt>Cost model</dt><dd>10:1 false negative to false positive</dd></div>
+      <div><dt>Tuned threshold</dt><dd>0.25, against a default of 0.50</dd></div>
+    </dl>
+
+    <p>
+      The pipeline runs from tokenization through cross-validated evaluation across three feature
+      families: unigram presence as a baseline, bigrams, and an original manipulation-marker feature
+      counting the social-engineering cues phishing depends on — urgency, money requests, authority
+      impersonation, credential bait, capitalization intensity, and a length-normalized pressure
+      ratio. Trained in isolation, the manipulation markers reach 0.678 accuracy against a 0.50
+      chance baseline, confirming independent signal. Logistic regression over the hand-built
+      feature matrix reached F1 0.974, and its calibrated probabilities made cost-based threshold
+      tuning possible.
+    </p>
+
+    <div class="finding">
+      <span class="label">Principal finding</span>
+      <p>
+        Inspection of the most informative features showed the strongest predictors of "legitimate"
+        were <code>forwarded</code>, <code>hou</code>, <code>ect</code>, and employee first names —
+        artifacts of the Enron corpus rather than signals of legitimacy elsewhere.
+        <strong>The model had partly learned to recognize one organization's internal mail.</strong>
+        Adding bigram features degraded it in a way aggregate scores conceal: one additional
+        malicious message caught, at the cost of 63 additional false alarms. Reported verdict:
+        strong on this corpus, unproven on any other.
+      </p>
+    </div>
+  </article>
+
+  <article id="lockup">
+    <h3>Does Shorting IPOs Into Lockup Expiry Generate Alpha?</h3>
+    <p class="attribution">Quantitative research · Brahman Capital Corp · 2026</p>
+
+    <p>
+      A benchmark-corrected test of a widely held trade across 61 U.S. operating-company IPOs from
+      2016 to 2024, spanning four holding windows, including a formal retraction of the prior
+      draft's headline result.
+    </p>
+
+    <p>
+      The universe deliberately includes known underperformers to avoid survivorship bias, with
+      SPACs and closed-end funds excluded by construction; of 73 candidates, 61 had clean IPO dates
+      and price coverage, and the remainder were dropped rather than estimated. Tested broadly, the
+      trade does not work — no window and no benchmark produced significant short alpha.
+    </p>
+
+    <div class="finding">
+      <span class="label">Principal finding</span>
+      <p>
+        The prior draft reported a strong large-cap edge: 23% at 180 days against the Russell 2000,
+        p = 0.005. The Russell 2000 is a small-cap index and the names in question were large-cap
+        growth. Re-run against a size-matched benchmark, the effect fell to 12.7% at p = 0.10 —
+        <strong>the result was measuring the size factor, not alpha</strong> — and was withdrawn
+        explicitly. What survives is narrower: shorting high-insider-ownership IPOs into lockup
+        expiry, entered roughly five trading days early and hedged long against large-cap growth,
+        underperformed both large-cap benchmarks by 14 to 15% at p &lt; 0.01. The recommendation
+        states the hedge as a requirement and flags that the effect concentrates in a single vintage
+        year.
+      </p>
+    </div>
+  </article>
+
+  <h2>Design</h2>
+
+  <article id="transparency">
+    <h3>Portfolio AI — Transparency Demo</h3>
+    <p class="attribution">Interface prototype · IST 675 · team project · 2026</p>
+
+    <p>
+      A comparative prototype contrasting how financial AI presents allocation advice today against
+      an interface that surfaces its own confidence, sources, and conditions of validity.
+    </p>
+
+    <p>
+      The standard output gives an allocation and general reassurance about proprietary methodology.
+      The redesigned output pairs the same allocation with an explicit confidence score, plausible
+      ranges per holding, dated sources, the calculation method, and a list of the conditions under
+      which the recommendation stops holding. The team's argument is that the polish intended to
+      make AI advice feel trustworthy is the same design choice that makes its quality impossible to
+      assess before acting.
+    </p>
+
+    <p><a href="https://septimane.github.io/portfolio-ai-demo-team7/" target="_blank" rel="noopener">View the live prototype</a></p>
+  </article>
+
+  <h2>Background</h2>
+
+  <div class="background">
+    <div>
+      <h4>Brahman Capital Corp</h4>
+      <span class="when">AI Analyst · 2026 to present</span>
+      <p>
+        Build and operate the firm's AI research infrastructure, described above, alongside
+        fundamental equity work: investment memos, long and short theses, and screening across the
+        S&amp;P 500 and Russell 2000 on free cash flow and capital allocation criteria.
+      </p>
+    </div>
+    <div>
+      <h4>Skyline Robotics</h4>
+      <span class="when">Summer Intern · 2025</span>
+      <p>
+        Supported deployment, testing, and calibration of Ozmo, an autonomous robotic façade
+        maintenance system, across active high-rise sites, including LiDAR sensor verification and
+        performance validation in live operating environments. Working alongside the engineering
+        team on reliability, edge cases, and operational constraints is where the question of how
+        much a system can be trusted to act on its own first became concrete for me, and it is still
+        the question I find most interesting.
+      </p>
+    </div>
+    <div>
+      <h4>Stonehenge NYC</h4>
+      <span class="when">Real Estate Intern · 2024</span>
+      <p>
+        Portfolio analysis across a 33-building residential portfolio: competitive market analysis,
+        operating metrics, property-level cash flows, and ESG-related reporting.
+      </p>
+    </div>
+    <div id="hris">
+      <h4>OTG Management</h4>
+      <span class="when">HRIS Intern · 2023</span>
+      <p>
+        Built and supported an automated HRIS platform handling employee inquiries across a base of
+        more than 8,000 users, with Salesforce-backed record management and workflow tracking, plus
+        operational reporting for management planning.
+      </p>
+    </div>
+    <div>
+      <h4>Syracuse University</h4>
+      <span class="when">MS 2026 · BS 2025</span>
+      <p>
+        MS, Applied Human-Centered AI, specializing in Applied Data Science with a Business and
+        Financial Analytics concentration; 50% merit scholarship. BS, Information Management and
+        Technology, graduated early. Dean's List, all semesters. Founded and served as president of
+        the university's Sigma Alpha Epsilon chapter, taking a 70-member organization from
+        re-establishment to full campus recognition within one semester.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      Employer and client work is shown with portfolio values, holdings, and client identities
+      withheld. Architecture detail and code available under NDA or with employer consent.
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>

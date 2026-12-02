@@ -274,12 +274,27 @@
     max-width: var(--measure);
   }
 
-  .pending {
+  /* ---------- plain-language summary ---------- */
+
+  .plain {
     font-family: var(--sans);
-    font-size: 0.8rem;
-    color: var(--ink-mute);
-    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--rule-soft);
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    margin: 0 0 1.2em;
   }
+  .plain .label { display: block; margin-bottom: 0.25rem; }
+
+  ol.outcomes {
+    margin: 0 0 1.5rem;
+    padding-left: 1.3rem;
+    max-width: var(--measure);
+  }
+  ol.outcomes li { margin-bottom: 0.7rem; }
+  ol.outcomes li strong { font-weight: 600; }
 
   @media (max-width: 32rem) {
     body { font-size: 17px; }
@@ -318,6 +333,86 @@
       <span>MS Applied Human-Centered AI, Syracuse University, December 2026</span>
     </p>
   </header>
+
+  <h2>Overview</h2>
+
+  <p>
+    This site is my portfolio for the MS in Applied Human-Centered AI at Syracuse University. The
+    program has four learning outcomes. Here is each one in my own words, followed by the projects
+    that show it.
+  </p>
+
+  <!-- TODO Matthew: paste the official catalog wording of each outcome in front of your own-words line below. -->
+  <ol class="outcomes">
+    <li>
+      <strong>Building AI applications.</strong> Taking an idea and turning it into something a real
+      person can open and use.
+    </li>
+    <li>
+      <strong>Ethical considerations.</strong> Asking whose data this is and who could get hurt
+      before I start building.
+    </li>
+    <li>
+      <strong>Human-AI interaction.</strong> How a person and an AI system work together, and
+      whether the person trusts it the right amount.
+    </li>
+    <li>
+      <strong>Critically assessing AI applications.</strong> Not believing a result just because it
+      looks good, including my own.
+    </li>
+  </ol>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th>What it was</th>
+          <th class="num">Outcomes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="subject"><a href="#eval">Multi-agent vs. chatbot comparison</a> (IST 700)</td>
+          <td>I tested whether a team of AI programs with live data does better investment research than one chatbot, and found that the AI I used as a judge picked the wrong winner.</td>
+          <td class="num">1, 4</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#phishing">Phishing triage classifier</a> (IST 664)</td>
+          <td>I built a tool that scores emails for scam risk and decides which ones a person should look at before anyone acts on them.</td>
+          <td class="num">1, 2, 4</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#transparency">Transparency demo</a> (IST 675)</td>
+          <td>My team designed a way for AI financial advice to show how confident it is and where its answer came from, and I built the working demo.</td>
+          <td class="num">2, 3, 4</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#brahman">Investment platform</a> (internship)</td>
+          <td>I built a team of AI programs that delivers daily research briefings to an investor.</td>
+          <td class="num">1, 3</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#lockup">IPO study</a> (internship)</td>
+          <td>I tested a popular investing idea, caught that my first result was wrong, and withdrew it.</td>
+          <td class="num">4</td>
+        </tr>
+        <tr>
+          <td class="subject"><a href="#cre">Client workspace</a> (consulting)</td>
+          <td>I built a tool for a real estate broker that finds leases ending soon and ranks who to call first.</td>
+          <td class="num">1, 3</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Reflection</h2>
+
+  <p>
+    <a href="blog.html">What One Year in the Human-Centered AI Program Got Me</a>. A blog post on
+    why I chose the program, what I built, and what I learned.
+  </p>
+  <!-- TODO Matthew: embed or link your 1 to 2 minute video here. -->
 
   <h2>Selected work</h2>
 
@@ -384,6 +479,13 @@
     <h3>Brahman Command Center</h3>
     <p class="attribution">Multi-agent LLM platform · Brahman Capital Corp · sole engineer · 2026</p>
 
+    <p class="plain">
+      <span class="label">In plain words</span>
+      I built a team of eight AI programs for an investment firm. Each one has one job, like
+      watching for risk or writing the morning briefing, and they pass their work to each other. It
+      runs every day by itself on live market data.
+    </p>
+
     <p>
       Eight specialized agents that monitor an institutional portfolio, screen for investment ideas,
       draft morning intelligence, and produce trade decisions on a fixed daily schedule. The system
@@ -440,6 +542,12 @@
     <h3>Client Intelligence Workspace</h3>
     <p class="attribution">Applied agent system · commercial real estate client · 2026</p>
 
+    <p class="plain">
+      <span class="label">In plain words</span>
+      I built a tool for a commercial real estate broker that finds companies whose office leases
+      are ending soon, ranks who to call first, and drafts the outreach.
+    </p>
+
     <p>
       A lead-intelligence platform that scans the market for lease expirations, scores accounts by
       urgency, drafts outreach, and tracks pipeline. Deployed and running on the client's
@@ -452,8 +560,6 @@
       waiting for a broker to go looking. Scanning, scoring, outreach drafting, and pipeline
       tracking sit behind a single workspace in place of four disconnected tools.
     </p>
-
-    <p class="pending">Interface detail and usage metrics in preparation.</p>
   </article>
 
   <h2>Evaluation and research</h2>
@@ -461,6 +567,13 @@
   <article id="eval">
     <h3>Architecture vs. Prompting: A Blind Comparison and Fact Audit</h3>
     <p class="attribution">Evaluation design · IST 700, Understanding LLMs · 2026</p>
+
+    <p class="plain">
+      <span class="label">In plain words</span>
+      I tested my team of AI programs against a single chatbot on the same three research tasks. An
+      AI judge picked the chatbot. When I checked every claim by hand, the chatbot had made up 16 of
+      them and my system had made up none.
+    </p>
 
     <p>
       A controlled comparison of a multi-agent system against a single-prompt model on three
@@ -535,6 +648,13 @@
     <h3>Pre-Action Phishing and BEC Triage</h3>
     <p class="attribution">Applied NLP · IST 664, Natural Language Processing · sole author · 2026</p>
 
+    <p class="plain">
+      <span class="label">In plain words</span>
+      I built a tool that scores an email for scam risk and decides if a person should look at it
+      before anyone acts on it. It scored about 97 out of 100, but I found it had partly learned one
+      company's email habits and not real signs of a scam.
+    </p>
+
     <p>
       A text classifier for the operational decision in business email compromise — not whether a
       message is spam, but whether a human should review it before an employee acts on it — built
@@ -580,6 +700,13 @@
     <h3>Does Shorting IPOs Into Lockup Expiry Generate Alpha?</h3>
     <p class="attribution">Quantitative research · Brahman Capital Corp · 2026</p>
 
+    <p class="plain">
+      <span class="label">In plain words</span>
+      I tested a popular idea for making money on newly public companies. My first result looked
+      great, then I found I had compared it against the wrong benchmark. I withdrew that result and
+      reported the smaller one that held up.
+    </p>
+
     <p>
       A benchmark-corrected test of a widely held trade across 61 U.S. operating-company IPOs from
       2016 to 2024, spanning four holding windows, including a formal retraction of the prior
@@ -613,7 +740,19 @@
 
   <article id="transparency">
     <h3>Portfolio AI — Transparency Demo</h3>
-    <p class="attribution">Interface prototype · IST 675 · team project · 2026</p>
+    <p class="attribution">Interface prototype · IST 675, Dynamics of Human-AI Interaction · team project · 2026</p>
+
+    <p class="plain">
+      <span class="label">In plain words</span>
+      Most AI financial tools give advice that sounds sure of itself. Our team designed a version
+      that also shows how confident it is, where the information came from, and when the advice
+      stops holding.
+    </p>
+
+    <p>
+      <strong>My role:</strong> the team wrote the paper together, and I built the working demo from
+      the recommendations in our paper.
+    </p>
 
     <p>
       A comparative prototype contrasting how financial AI presents allocation advice today against
@@ -637,9 +776,9 @@
   <div class="background">
     <div>
       <h4>Brahman Capital Corp</h4>
-      <span class="when">AI Analyst · 2026 to present</span>
+      <span class="when">AI Analyst · February to August 2026</span>
       <p>
-        Build and operate the firm's AI research infrastructure, described above, alongside
+        Built and operated the firm's AI research infrastructure, described above, alongside
         fundamental equity work: investment memos, long and short theses, and screening across the
         S&amp;P 500 and Russell 2000 on free cash flow and capital allocation criteria.
       </p>
